@@ -7,8 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- "Both" generates the server base class and the client that the tests use. -->
-    <Protobuf Include="Protos\restaurant.proto" GrpcServices="Both" />
+    <Protobuf Include="Protos\restaurant.proto" GrpcServices="Server" />
   </ItemGroup>
 
   <ItemGroup>
