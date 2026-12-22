@@ -3,7 +3,9 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.12.35707.178 d17.12
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GrpcService1", "GrpcService1\GrpcService1.csproj", "{C8DF5F68-367E-4E6F-89F0-F6FA908AC219}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RestaurantService", "RestaurantService\RestaurantService.csproj", "{C8DF5F68-367E-4E6F-89F0-F6FA908AC219}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RestaurantService.Tests", "RestaurantService.Tests\RestaurantService.Tests.csproj", "{3A163ABF-6F63-45D1-AFBE-1D3BE3FCC47B}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -15,6 +17,10 @@ Global
 		{C8DF5F68-367E-4E6F-89F0-F6FA908AC219}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{C8DF5F68-367E-4E6F-89F0-F6FA908AC219}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{C8DF5F68-367E-4E6F-89F0-F6FA908AC219}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3A163ABF-6F63-45D1-AFBE-1D3BE3FCC47B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3A163ABF-6F63-45D1-AFBE-1D3BE3FCC47B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3A163ABF-6F63-45D1-AFBE-1D3BE3FCC47B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3A163ABF-6F63-45D1-AFBE-1D3BE3FCC47B}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

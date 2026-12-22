@@ -1,0 +1,98 @@
+syntax = "proto3";
+
+option csharp_namespace = "RestaurantService.Protos";
+
+package restaurant;
+
+import "google/protobuf/timestamp.proto";
+
+service Restaurant {
+  // Unary: get the current status and status history of one order.
+  rpc GetOrderStatus (GetOrderStatusRequest) returns (OrderStatusReply);
+
+  // Bidirectional streaming: waiters place orders and kitchen staff update them.
+  // Everyone connected receives the changes as they happen.
+  rpc KitchenBoard (stream BoardRequest) returns (stream BoardEvent);
+}
+
+// Normal flow: PENDING -> PREPARING -> READY -> SERVED.
+// An order can only be cancelled while it is PENDING.
+enum OrderStatus {
+  ORDER_STATUS_UNSPECIFIED = 0;
+  ORDER_STATUS_PENDING = 1;
+  ORDER_STATUS_PREPARING = 2;
+  ORDER_STATUS_READY = 3;
+  ORDER_STATUS_SERVED = 4;
+  ORDER_STATUS_CANCELLED = 5;
+}
+
+message GetOrderStatusRequest {
+  int32 order_id = 1;
+}
+
+message OrderStatusReply {
+  int32 order_id = 1;
+  OrderStatus status = 2;
+  repeated StatusChange history = 3; // Oldest first.
+}
+
+message StatusChange {
+  OrderStatus status = 1;
+  google.protobuf.Timestamp changed_at = 2;
+}
+
+message Order {
+  int32 id = 1;
+  int32 table_number = 2;
+  repeated OrderItem items = 3;
+  OrderStatus status = 4;
+  google.protobuf.Timestamp created_at = 5;
+}
+
+message OrderItem {
+  string dish = 1;
+  int32 quantity = 2;
+}
+
+// Client to server.
+message BoardRequest {
+  oneof action {
+    PlaceOrder place_order = 1;
+    UpdateStatus update_status = 2;
+  }
+}
+
+message PlaceOrder {
+  int32 table_number = 1;
+  repeated OrderItem items = 2;
+}
+
+message UpdateStatus {
+  int32 order_id = 1;
+  OrderStatus status = 2;
+}
+
+// Server to client.
+message BoardEvent {
+  oneof event {
+    ActiveOrders active_orders = 1;  // Sent once, right after connecting.
+    Order order_placed = 2;          // Sent to everyone.
+    StatusChanged status_changed = 3; // Sent to everyone.
+    Rejected rejected = 4;           // Sent only to the client that made the request.
+  }
+}
+
+// Orders that are not yet served or cancelled.
+message ActiveOrders {
+  repeated Order orders = 1;
+}
+
+message StatusChanged {
+  int32 order_id = 1;
+  OrderStatus status = 2;
+  google.protobuf.Timestamp changed_at = 3;
+}
+
+message Rejected {
+  string reason = 1;
+}
